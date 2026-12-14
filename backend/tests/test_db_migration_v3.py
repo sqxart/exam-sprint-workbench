@@ -63,9 +63,9 @@ def _build_synthetic_v2_db(target_db: Path) -> None:
             """INSERT INTO textbook_fts(course_slug, textbook_id, chapter_index, chapter_title, page_range, content, search_tokens)
                VALUES ('demo', '7', '1', '随机变量', '1-10', '方差与期望', '方差 期望')"""
         )
-        # 模拟老库尚未设置 user_version 或处于 v2 状态。
-        conn.execute("DELETE FROM kb_documents")
-        conn.execute("DELETE FROM global_kb_fts")
+        # 模拟老库尚未设置 user_version 且不存在 v3+ 新增表（真实 v2 状态）。
+        conn.execute("DROP TABLE IF EXISTS global_kb_fts")
+        conn.execute("DROP TABLE IF EXISTS kb_documents")
         conn.execute("DROP TABLE IF EXISTS background_jobs")
         conn.execute("DROP TABLE IF EXISTS course_bindings")
         conn.execute("DROP TABLE IF EXISTS inbox_items")

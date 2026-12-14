@@ -27,10 +27,13 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install system fonts and 7-Zip for OCR/archive tests
+      - name: Install system fonts, 7-Zip and Typst for OCR/archive/PDF tests
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk p7zip-full
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk p7zip-full xz-utils
+          curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz | tar -xJf - -C /tmp
+          sudo install -m 0755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+          typst --version
       - name: Install Python dependencies
         run: |
           python -X utf8 -m pip install --upgrade pip
