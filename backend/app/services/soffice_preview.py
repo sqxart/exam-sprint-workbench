@@ -54,7 +54,7 @@ def _acquire_soffice_lock(lock_path: Path):
                 handle.write(b"\0")
                 handle.flush()
             handle.seek(0)
-            if sys.platform == "win32":
+            if os.name == "nt":
                 import msvcrt
 
                 msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
@@ -66,7 +66,7 @@ def _acquire_soffice_lock(lock_path: Path):
         finally:
             try:
                 handle.seek(0)
-                if sys.platform == "win32":
+                if os.name == "nt":
                     import msvcrt
 
                     msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)

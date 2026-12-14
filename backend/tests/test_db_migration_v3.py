@@ -49,6 +49,10 @@ def _build_synthetic_v2_db(target_db: Path) -> None:
                VALUES (101, 'demo', 10, 'single', '方差性质题', '"A"', 5, 1)"""
         )
         conn.execute(
+            """INSERT INTO fsrs_states(question_id, due_at)
+               VALUES (101, '2026-12-03T00:00:00+08:00')"""
+        )
+        conn.execute(
             "INSERT INTO course_textbooks(id, course_slug, title) VALUES (7, 'demo', '概率论教材')"
         )
         conn.execute(

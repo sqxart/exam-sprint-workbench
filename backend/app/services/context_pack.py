@@ -18,7 +18,7 @@ from .textbook_service import search_textbook_fts
 
 def resolve_export_path(filename: str) -> Path:
     """校验跨平台文件名与解析后的父目录，导出和下载共用同一边界。"""
-    if (not filename or ".." in filename or "/" in filename or "\\" in filename
+    if (not filename or ".." in filename or "/" in filename or "\\" in filename or ":" in filename
             or isreserved(filename) or Path(filename).name != filename):
         raise ValueError("导出文件名无效")
     directory = config.get_data_dir() / "exports"

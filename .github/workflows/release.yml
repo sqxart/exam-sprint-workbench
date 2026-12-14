@@ -27,6 +27,10 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Install system fonts and 7-Zip for OCR/archive tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk p7zip-full
       - name: Install Python dependencies
         run: |
           python -X utf8 -m pip install --upgrade pip

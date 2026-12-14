@@ -37,13 +37,20 @@ class ArchiveExtractResult:
 
 
 def resolve_seven_zip_path() -> Path | None:
-    """定位合法的 7z.exe；显式拒绝 WindowsApps 别名路径。"""
+    """定位合法的 7z 可执行文件；显式拒绝 WindowsApps 别名路径，并在未显式覆盖时支持 PATH 中的 7z。"""
     configured = os.environ.get("SEVEN_ZIP_PATH", "").strip()
-    candidate = Path(configured) if configured else DEFAULT_SEVEN_ZIP_PATH
-    if "windowsapps" in str(candidate).casefold():
-        return None
-    if candidate.is_file():
-        return candidate
+    if configured:
+        candidate = Path(configured)
+        if "windowsapps" in str(candidate).casefold():
+            return None
+        return candidate if candidate.is_file() else None
+    if DEFAULT_SEVEN_ZIP_PATH.is_file() and "windowsapps" not in str(DEFAULT_SEVEN_ZIP_PATH).casefold():
+        return DEFAULT_SEVEN_ZIP_PATH
+    found = shutil.which("7z") or shutil.which("7zz")
+    if found and "windowsapps" not in found.casefold():
+        candidate = Path(found)
+        if candidate.is_file():
+            return candidate
     return None
 
 

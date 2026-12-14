@@ -26,6 +26,10 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: backend/requirements.txt
+      - name: Install system fonts and 7-Zip for OCR/archive tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk p7zip-full
       - name: Install Python dependencies
         run: |
           python -X utf8 -m pip install --upgrade pip
