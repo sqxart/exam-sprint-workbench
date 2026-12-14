@@ -1,0 +1,18 @@
+{
+  "schema": "coursekit/prompt-envelope",
+  "schema_version": "1.0",
+  "envelope_id": "env-bad-forbid-0002",
+  "created_at": "2026-12-03T17:30:00+08:00",
+  "producer": { "name": "inkdraft", "version": "1.0.0" },
+  "task": {
+    "kind": "formula_normalize",
+    "instruction_markdown": "规范化公式",
+    "output_contract": { "format": "markdown", "json_schema_ref": null, "max_chars": null }
+  },
+  "context": [],
+  "assets": [],
+  "constraints": { "language": "zh-CN", "cite_sources": false, "forbid_fabricated_questions": false },
+  "budget": { "est_tokens": 50, "truncation_policy": "none" },
+  "delivery": { "mode": "clipboard", "provider": null, "model": null },
+  "privacy": { "redaction_profile": "v1", "contains_personal_data": false }
+}

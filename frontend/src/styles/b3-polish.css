@@ -1,0 +1,267 @@
+/* CourseHub v3.0 B-3 新增组件样式：Ctrl+K 检索、双轨汇编、作业包导出、能力体检与零溢出响应式约束。 */
+
+.command-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.command-search-btn:hover { background: var(--hover); }
+.gsearch-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  font-size: 0.7rem;
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--muted);
+}
+
+/* Ctrl+K 全局检索弹窗 */
+.gsearch-modal {
+  width: min(720px, 94vw);
+  max-height: 82vh;
+  padding: 0;
+  border-radius: 12px;
+}
+.gsearch-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+.gsearch-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.gsearch-input-row input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.96rem;
+  outline: none;
+}
+.gsearch-results {
+  overflow-y: auto;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+.gsearch-hint { padding: 14px 12px; margin: 0; font-size: 0.88rem; }
+.gsearch-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+.gsearch-item:hover,
+.gsearch-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.gsearch-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gsearch-go { margin-left: auto; color: var(--muted); }
+.gsearch-snippet {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.gsearch-mark {
+  background: var(--signal-soft);
+  color: var(--signal);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* 双轨汇编导出工作台 */
+.modal:has(.compose-grid) {
+  width: min(860px, 95vw);
+}
+.compose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+}
+.compose-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.compose-pane h3 { margin: 0; font-size: 0.96rem; }
+.compose-pane :is(p, li, a) { overflow-wrap: anywhere; }
+.compose-pane > .field select { width: 100%; min-width: 0; }
+.compose-preset-description { margin: 0; }
+.compose-source-list,
+.compose-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.compose-source-row,
+.compose-order-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.compose-order-row {
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--panel);
+}
+.compose-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.compose-order-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.compose-source-row strong { display: block; font-size: 0.88rem; }
+.compose-source-row > div, .compose-order-head > span, .compose-question-choice > span { min-width: 0; }
+.compose-source-row > button, .compose-question-choice > input { flex: none; }
+.compose-question-choice { display: flex; gap: 8px; align-items: baseline; width: 100%; cursor: pointer; }
+.compose-question-choice strong { display: inline; }
+.compose-toggles { display: flex; flex-wrap: wrap; gap: 12px; }
+.compose-footer { display: flex; justify-content: flex-end; }
+.compose-result {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+.compose-result strong {
+  display: block;
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+.compose-result a.btn { justify-content: start; white-space: normal; min-width: 0; text-align: start; }
+.compose-result a svg { flex: none; }
+
+/* 作业包导出面板 & B站无CLI引导 & 环境体检卡片 */
+.packet-export-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+.packet-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cap-panel { display: grid; gap: 12px; }
+.cap-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--success-soft);
+  border: 1px solid var(--border);
+}
+.cap-summary p { margin: 4px 0 0; font-size: 0.86rem; }
+.cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.cap-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: var(--panel);
+  display: grid;
+  gap: 6px;
+}
+.cap-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cap-title { display: inline-flex; align-items: center; gap: 6px; }
+.cap-badge {
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.cap-badge.cap-green { background: var(--success-soft); color: var(--success); }
+.cap-badge.cap-yellow { background: var(--signal-soft); color: var(--signal); }
+.cap-badge.cap-red { background: var(--error-soft); color: var(--signal); }
+.cap-fallback,
+.cap-affected { margin: 0; font-size: 0.85rem; line-height: 1.5; }
+.cap-install-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+}
+
+.bili-guide-banner {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.bili-guide-banner p { margin: 0; font-size: 0.86rem; line-height: 1.5; }
+.demo-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .compose-grid { grid-template-columns: minmax(0, 1fr); }
+  .command-search-btn span { display: none; }
+}

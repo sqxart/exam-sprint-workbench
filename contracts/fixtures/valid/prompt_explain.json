@@ -1,0 +1,52 @@
+{
+  "schema": "coursekit/prompt-envelope",
+  "schema_version": "1.0",
+  "envelope_id": "env-11111111-2222-4333-8444-555555555555",
+  "created_at": "2026-12-03T17:30:00+08:00",
+  "producer": {
+    "name": "coursehub",
+    "version": "3.0.0"
+  },
+  "task": {
+    "kind": "explain",
+    "instruction_markdown": "请结合已给出的教材页码与课堂重点，分步推导切比雪夫不等式的适用条件与常见考法。",
+    "output_contract": {
+      "format": "markdown",
+      "json_schema_ref": null,
+      "max_chars": 1800
+    }
+  },
+  "context": [
+    {
+      "ref_id": "chaoxing:material:900001001",
+      "title": "概率论第四章课堂重点",
+      "trust": "teacher_must",
+      "locator": {
+        "page": 118,
+        "timestamp_ms": null,
+        "anchor": "ch04#p118"
+      },
+      "content_markdown": "老师原话：只需要会用均值与方差做概率上下界估计，不考高阶矩推广。",
+      "truncated": false
+    }
+  ],
+  "assets": [],
+  "constraints": {
+    "language": "zh-CN",
+    "cite_sources": true,
+    "forbid_fabricated_questions": true
+  },
+  "budget": {
+    "est_tokens": 640,
+    "truncation_policy": "drop_low_trust_first"
+  },
+  "delivery": {
+    "mode": "clipboard",
+    "provider": null,
+    "model": null
+  },
+  "privacy": {
+    "redaction_profile": "v1",
+    "contains_personal_data": false
+  }
+}

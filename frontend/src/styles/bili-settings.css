@@ -1,0 +1,243 @@
+/* 筛课区采用同一套分隔线与字号，长标题、文件名在窄屏自然折行。 */
+.bili-view { display: grid; gap: 18px; min-width: 0; }
+.bili-view .view-header { margin: 0; }
+.bili-controls, .bili-library { min-width: 0; padding: 22px; }
+.bili-section-head, .bili-result, .bili-manual, .settings-actions {
+  display: flex; gap: 14px; align-items: center; justify-content: space-between;
+}
+.bili-section-head { margin-bottom: 16px; }
+.bili-section-head h2, .bili-results h3, .settings-guide h3, .bili-empty h3 { margin: 0; }
+.bili-section-head h2, .bili-notice, .bili-counts span, .settings-key-state, .settings-check {
+  display: flex; align-items: center; gap: 8px;
+}
+.bili-section-head h2 svg { color: var(--accent); flex-shrink: 0; }
+.bili-inline-form, .bili-note-form { display: flex; align-items: end; gap: 10px; }
+.bili-inline-form > .field, .bili-note-form .field:nth-child(2) { flex: 1; min-width: 0; }
+.bili-view .field input, .settings-form .field input, .settings-form .field select { width: 100%; min-width: 0; }
+.bili-view .btn, .settings-body .btn { justify-content: center; }
+.bili-suggestions, .bili-counts, .bili-video-summary, .bili-part-detail {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px;
+}
+.bili-suggestions { color: var(--muted); margin-top: 10px; gap: 6px 12px; font-size: 14px; }
+.bili-query {
+  border: 0; background: transparent; color: var(--accent); font: inherit;
+  padding: 4px 0; text-align: left; cursor: pointer; overflow-wrap: anywhere;
+}
+.bili-query:hover, .bili-view a:hover { text-decoration: underline; }
+.bili-manual { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; align-items: end; flex-wrap: wrap; }
+.bili-manual form { flex: 1 1 270px; }
+.bili-results, .bili-video { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+.bili-result { padding: 10px 0; }
+.bili-result + .bili-result { border-top: 1px solid var(--border); }
+.bili-result > div, .bili-video-heading > span:nth-child(2), .bili-part-body { min-width: 0; }
+.bili-view a { color: var(--accent); overflow-wrap: anywhere; }
+.bili-result small, .bili-video-heading small { display: block; font-size: 13px; color: var(--muted); margin-top: 5px; }
+.bili-result button, .bili-inline-form .btn, .bili-note-form .btn { flex: 0 0 auto; }
+.bili-video-heading {
+  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  color: var(--text); background: transparent; border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer;
+}
+.bili-video-heading strong, .bili-part-title, .bili-note span { overflow-wrap: anywhere; }
+.bili-icon-tile { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.bili-video-heading > svg { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.bili-rotate { transform: rotate(180deg); }
+.bili-video-summary, .bili-counts { color: var(--muted); font-size: 14px; margin-top: 11px; }
+.bili-video-summary b, .bili-time { color: var(--text); }
+.bili-verdict { font-weight: 600; }
+.bili-verdict.must_watch, .bili-notice { color: var(--success); }
+.bili-verdict.optional { color: var(--accent); }
+.bili-verdict.skip { color: var(--skip); }
+.bili-parts { padding-top: 16px; }
+.bili-parts > .segmented { max-width: 100%; flex-wrap: wrap; }
+.bili-part-list { padding: 0; margin: 12px 0 0; list-style: none; }
+.bili-part { padding: 14px 0; border-top: 1px solid var(--border); }
+.bili-part-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: start; }
+.bili-watch { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.bili-watch input, .settings-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.bili-part-title { font-weight: 600; }
+.bili-part-title svg { margin-left: 5px; vertical-align: middle; }
+.bili-part-detail { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.bili-part-body p, .bili-empty p { margin: 7px 0 0; }
+.bili-time { font-size: 14px; }
+.bili-note-editor { margin-top: 12px; background: var(--surface); padding: 12px; border-radius: 6px; }
+.bili-note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding-bottom: 10px; }
+.bili-note-form .field:first-child { width: 85px; }
+.bili-empty { text-align: center; padding: 24px 12px; }
+.bili-empty > svg { margin-bottom: 8px; color: var(--muted); }
+.bili-empty > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.bili-notice { font-size: 14px; }
+
+/* 私密配置与只读采集指南共用弹窗的键盘焦点和滚动边界。 */
+.settings-tabs { margin-bottom: 18px; }
+.settings-body, .settings-form, .settings-form fieldset, .settings-guide { min-width: 0; }
+.settings-form fieldset { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; }
+.settings-intro, .settings-guide-path {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px;
+  padding: 12px 14px; background: var(--surface); color: var(--muted); border-radius: 6px;
+}
+.settings-intro svg, .settings-guide-path svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+.settings-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(96px, 0.4fr); gap: 12px; }
+.settings-key-state { color: var(--muted); overflow-wrap: anywhere; }
+.settings-actions { justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 22px; }
+.settings-guide-path { margin: 14px 0; }
+.settings-guide-path div { min-width: 0; }
+.settings-guide-path code { display: block; white-space: normal; overflow-wrap: anywhere; margin-top: 5px; }
+.settings-guide ol { padding-left: 26px; }
+.settings-guide li { padding: 4px 0 10px 4px; }
+.settings-guide li::marker { color: var(--accent); font-weight: 600; }
+.settings-guide li p { margin: 5px 0; overflow-wrap: anywhere; }
+.settings-guide .settings-hint { color: var(--muted); }
+@media (max-width: 680px) {
+  .bili-controls, .bili-library { padding: 16px; }
+  .bili-inline-form { flex-wrap: wrap; }
+  .bili-inline-form .field { flex: 1 1 160px; }
+  .bili-part-line { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .bili-notes-toggle { grid-column: 2 / -1; justify-self: start; }
+  .bili-note-form { display: grid; grid-template-columns: 70px minmax(0, 1fr); }
+  .bili-note-form .field:first-child { width: auto; }
+  .bili-note-form button { grid-column: 2; justify-self: end; }
+  .bili-view .bili-parts .segmented { display: inline-flex; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bili-video-heading > svg { transition: none; }
+}
+
+/* 五维初筛、证据和编辑区共享主题色，布局随可用宽度折行。 */
+.bili-view :is(h3, h4) { margin: 0; }
+.bili-view :is(form, fieldset, section, article, .field, .segmented) { min-width: 0; }
+.bili-view fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.bili-view .field :is(select, textarea) { width: 100%; }
+.bili-view .segmented button { min-width: 0; white-space: normal; }
+.bili-preference-groups, .bili-preference-form, .bili-segment-fields, .bili-keyframes, .bili-plan-courses {
+  display: grid; gap: 10px; min-width: 0;
+}
+.bili-preference-groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); }
+.bili-preference-groups > div { min-width: 0; padding: 10px; background: var(--surface); border-radius: 7px; }
+.bili-preference-groups h3 { font-size: 14px; }
+.bili-preferences form { margin-top: 12px; }
+.bili-preference-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.bili-preference-form > .btn { justify-self: start; }
+.bili-tags, .bili-v2-actions, .bili-part-adjust {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; min-width: 0;
+}
+.bili-tags { margin-top: 6px; }
+.bili-tag {
+  display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; padding: 2px 7px;
+  color: var(--muted); background: var(--rail); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12.5px;
+}
+.bili-tag > span { min-width: 0; }
+.bili-tag button {
+  flex: none; display: inline-grid; place-items: center; width: 24px; min-height: 26px; padding: 0;
+  font: inherit; font-size: 16px; line-height: 1; color: var(--text); background: transparent; border: 0; border-radius: var(--radius-sm);
+}
+.bili-tag button:hover { color: var(--text); background: var(--hover); }
+.bili-feature { background: var(--surface); color: var(--text); border-color: var(--border-strong); font-weight: 600; }
+.bili-warning, .bili-gap { background: var(--signal-soft); color: var(--signal); border-color: transparent; }
+.bili-warning[data-severity="low"], .bili-warning[data-severity="medium"] { color: var(--skip); }
+.bili-warning-list { padding: 0; margin: 8px 0 0; list-style: none; display: grid; gap: 6px; }
+.bili-warning-list li { min-width: 0; }
+.bili-warning-list li > span { margin-inline-start: 8px; color: var(--muted); }
+.bili-preferred-toggle { margin-top: 8px; min-height: 30px; }
+.bili-candidate { align-items: start; flex-wrap: wrap; }
+.bili-candidate-body { flex: 1 1 300px; }
+.bili-textbook { margin: 6px 0 0; color: var(--accent); }
+.bili-refine-tools, .bili-detail-section, .bili-video-meta { display: grid; gap: 10px; min-width: 0; }
+.bili-refine-panel, .bili-plan, .bili-edit-section, .bili-segment {
+  padding: 12px; border: 1px solid var(--border); border-radius: 8px; min-width: 0;
+}
+.bili-refine-panel summary { cursor: pointer; font-weight: 650; }
+.bili-refine-panel[open] > :not(summary) { margin-top: 10px; }
+.bili-plan, .bili-edit-section { background: var(--surface); }
+.bili-plan-courses { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.bili-plan-courses article { padding: 10px; background: var(--panel); border-radius: 6px; }
+.bili-plan-courses ul, .bili-gap ul { margin: 6px 0 0; padding-inline-start: 20px; }
+.bili-plan :is(p, .bili-tags), .bili-detail-section p { margin: 0; }
+.bili-refine-tools > :is(p, details) { margin-block: 0; }
+.bili-video-meta { margin-top: 8px; }
+.bili-role { justify-self: start; }
+.bili-video-meta .bili-tags { margin: 0; }
+.bili-video-meta > .error { margin: 0; }
+.bili-parts > section { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.bili-parts > h3 { margin-bottom: 8px; }
+.bili-gap { margin-top: 6px; padding: 8px 10px; border-radius: 6px; }
+.bili-keyframes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); }
+.bili-keyframes figure {
+  display: grid; align-content: start; gap: 5px; margin: 0; min-width: 0; padding: 8px;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--surface); font-size: 13px;
+}
+.bili-keyframes img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 4px; }
+.bili-keyframes figcaption {
+  font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--text);
+}
+.bili-keyframe-snippet {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12px; line-height: 1.4; word-break: break-word;
+}
+.bili-keyframe-more summary {
+  cursor: pointer; font-size: 12px; color: var(--accent);
+}
+.bili-keyframe-more p {
+  margin-top: 4px; font-size: 12px; line-height: 1.45; word-break: break-word;
+}
+.bili-segment { display: grid; gap: 8px; }
+.bili-segment .bili-tags { margin: 0; }
+.bili-segment-top { align-items: start; }
+.bili-segment-top a { min-width: 0; flex: 1 1 180px; }
+.bili-evidence { white-space: pre-wrap; }
+.bili-danger { color: var(--core); }
+.bili-segment-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bili-segment-fields .bili-v2-actions { grid-column: 1 / -1; }
+.bili-part-adjust { margin-top: 8px; align-items: end; }
+.bili-part-adjust .field:first-child { flex: 0 1 110px; }
+.bili-part-adjust .field:nth-child(2) { flex: 0 1 240px; }
+@media (min-width: 680px) {
+  .bili-preference-form { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, .65fr) minmax(0, .75fr) auto; }
+  .bili-segment-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .bili-view .btn.compact, .bili-preferred-toggle, .bili-tag button { min-height: 44px; }
+  .bili-tag button { width: 44px; }
+  .bili-part-adjust .field:nth-child(2) { flex: 1 1 145px; }
+  .bili-refine-panel summary { min-height: 44px; align-content: center; }
+}
+
+/* 课程级匹配词典与排雷规则弹窗样式，沿用工作台主题变量与紧凑卡片层次。 */
+.modal.bili-rules-modal { width: min(760px, calc(100% - 32px)); max-height: min(88vh, 860px); }
+.bili-rules-body { display: grid; gap: 14px; min-width: 0; }
+.bili-rules-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+}
+.bili-rules-suggest-box {
+  display: grid; gap: 10px; padding: 12px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+}
+.bili-rules-suggest-list { display: grid; gap: 8px; max-height: 220px; overflow: auto; }
+.bili-rules-suggest-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 8px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border);
+}
+.bili-rules-list { display: grid; gap: 10px; min-width: 0; }
+.bili-rules-card {
+  display: grid; gap: 8px; padding: 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--panel); min-width: 0;
+}
+.bili-rules-card-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.bili-rules-inline-add { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bili-rules-inline-add input { flex: 1 1 180px; min-width: 0; }
+.bili-rules-form {
+  display: grid; gap: 10px; padding: 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.bili-rules-form-grid {
+  display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: end;
+}
+.bili-rules-checks { display: grid; gap: 6px; padding-top: 4px; }
+.bili-rules-footer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid var(--border); padding-top: 12px;
+}
+

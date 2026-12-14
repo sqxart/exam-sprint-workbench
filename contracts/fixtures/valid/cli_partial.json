@@ -1,0 +1,20 @@
+{
+  "schema": "coursekit/cli-envelope",
+  "schema_version": "1.0",
+  "status": "partial",
+  "exit_code": 9,
+  "data": {
+    "succeeded_courses": ["100001001"],
+    "failed_courses": [
+      {
+        "course_id": "900003001",
+        "reason": "命中反爬校验，已保存完成检查点并中止"
+      }
+    ]
+  },
+  "error": {
+    "type": "PARTIAL",
+    "message": "部分课程在同步期间触发保护性中止，已完成项目已保存检查点。",
+    "remediation": "请等待冷却或在可见浏览器完成验证后重跑增量检查。"
+  }
+}

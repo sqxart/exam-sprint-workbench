@@ -1,0 +1,23 @@
+.rich-markdown-body {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.rich-markdown-body pre {
+  overflow-x: auto;
+}
+
+.kb-math-block {
+  overflow-x: auto;
+  padding: 6px 0;
+}
+
+.mermaid-host {
+  overflow-x: auto;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  margin: 8px 0;
+}

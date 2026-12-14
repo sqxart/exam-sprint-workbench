@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install Python dependencies
+        run: |
+          python -X utf8 -m pip install --upgrade pip
+          python -X utf8 -m pip install -r backend/requirements.txt
+          python -X utf8 -m pip uninstall -y opencv-python || true
+          python -X utf8 -m pip install --force-reinstall --no-deps 'opencv-python-headless>=4.9.0'
+      - name: Run backend test suite
+        env:
+          WORKBENCH_DATA_DIR: ${{ runner.temp }}/coursehub-ci/data
+          COURSEHUB_REPLAY_ROOT: ${{ runner.temp }}/coursehub-ci/replay
+          COURSEHUB_QUIZ_ROOT: ${{ runner.temp }}/coursehub-ci/quiz
+        run: python -X utf8 -m pytest backend/tests -v
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Type-check, build and verify zero-CDN offline bundle
+        run: |
+          npx tsc --noEmit
+          npm run build
+          npm run check:bundle

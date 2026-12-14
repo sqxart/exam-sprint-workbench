@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coursekit.local/schemas/cli-envelope.schema.json",
+  "title": "CLIEnvelope v1.0",
+  "description": "CourseHub / InkDraft / CampusSync 统一 --json 标准输出信封及退出码契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "status", "exit_code", "data", "error"],
+  "$defs": {
+    "cliError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "message", "remediation"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "INTERNAL",
+            "USAGE",
+            "AUTH_CHALLENGE",
+            "ANTI_SPIDER",
+            "BUSY",
+            "CONTRACT_INVALID",
+            "PACKET_NOT_READY",
+            "DEPENDENCY_MISSING",
+            "PARTIAL"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "remediation": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "const": "coursekit/cli-envelope" },
+    "schema_version": { "const": "1.0" },
+    "status": { "type": "string", "enum": ["ok", "error", "partial"] },
+    "exit_code": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "data": { "type": ["object", "null"] },
+    "error": {
+      "anyOf": [
+        { "$ref": "#/$defs/cliError" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "ok" } } },
+      "then": {
+        "properties": {
+          "exit_code": { "const": 0 },
+          "data": { "type": "object" },
+          "error": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "partial" } } },
+      "then": {
+        "properties": {
+          "exit_code": { "const": 9 },
+          "data": { "type": "object" },
+          "error": {
+            "type": "object",
+            "required": ["type"],
+            "properties": { "type": { "const": "PARTIAL" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "error" } } },
+      "then": {
+        "properties": {
+          "exit_code": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "error": { "$ref": "#/$defs/cliError" }
+        }
+      }
+    }
+  ]
+}

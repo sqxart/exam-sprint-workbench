@@ -1,0 +1,23 @@
+{
+  "schema": "coursekit/prompt-envelope",
+  "schema_version": "1.0",
+  "envelope_id": "env-bad-key-0001",
+  "created_at": "2026-12-03T17:30:00+08:00",
+  "producer": { "name": "coursehub", "version": "3.0.0" },
+  "task": {
+    "kind": "explain",
+    "instruction_markdown": "推导切比雪夫不等式",
+    "output_contract": { "format": "markdown", "json_schema_ref": null, "max_chars": 1000 }
+  },
+  "context": [],
+  "assets": [],
+  "constraints": { "language": "zh-CN", "cite_sources": true, "forbid_fabricated_questions": true },
+  "budget": { "est_tokens": 100, "truncation_policy": "drop_low_trust_first" },
+  "delivery": {
+    "mode": "byok",
+    "provider": "openai",
+    "model": "gpt-test",
+    "api_key": "sk-forbidden-secret"
+  },
+  "privacy": { "redaction_profile": "v1", "contains_personal_data": false }
+}

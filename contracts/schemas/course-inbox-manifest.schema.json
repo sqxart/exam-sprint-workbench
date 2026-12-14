@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coursekit.local/schemas/course-inbox-manifest.schema.json",
+  "title": "CourseInboxManifest v1.0",
+  "description": "单门课程增量资料、通知与作业元数据的跨项目交换清单，须配合同目录 blobs/ 一起分发。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "manifest_id",
+    "generated_at",
+    "producer",
+    "course_ref",
+    "items",
+    "tombstones",
+    "privacy"
+  ],
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*://)(?!.*[\\\\:])(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fileBlob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rel_path", "original_name", "size_bytes", "sha256", "media_type"],
+      "properties": {
+        "rel_path": { "$ref": "#/$defs/relPath" },
+        "original_name": { "type": "string", "minLength": 1 },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "media_type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "assignmentMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "timed"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "pending", "graded", "unknown"]
+        },
+        "deadline_at": { "type": ["string", "null"], "format": "date-time" },
+        "deadline_countdown_raw": { "type": ["string", "null"] },
+        "deadline_precision": {
+          "type": ["string", "null"],
+          "enum": ["exact", "approx", null]
+        },
+        "score": { "type": ["number", "null"] },
+        "timed": { "type": ["boolean", "null"] },
+        "redo_remaining": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "inboxItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "kind",
+        "title",
+        "folder_path",
+        "published_at",
+        "published_at_raw",
+        "file",
+        "body_markdown",
+        "attachments",
+        "tags",
+        "provenance"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:[a-z0-9_-]+:[A-Za-z0-9._$-]+$"
+        },
+        "kind": { "type": "string", "enum": ["material", "notice", "assignment"] },
+        "title": { "type": "string", "minLength": 1 },
+        "folder_path": { "type": "string", "minLength": 1 },
+        "published_at": { "type": ["string", "null"], "format": "date-time" },
+        "published_at_raw": { "type": ["string", "null"] },
+        "year_inferred": { "type": "boolean" },
+        "file": {
+          "anyOf": [
+            { "$ref": "#/$defs/fileBlob" },
+            { "type": "null" }
+          ]
+        },
+        "body_markdown": { "type": ["string", "null"] },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/fileBlob" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["unresolved"] },
+                  "original_name": { "type": ["string", "null"] },
+                  "reason": { "type": ["string", "null"] }
+                }
+              }
+            ]
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "assignment": {
+          "anyOf": [
+            { "$ref": "#/$defs/assignmentMeta" },
+            { "type": "null" }
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["external_id", "fetched_at"],
+          "properties": {
+            "external_id": { "type": "string", "minLength": 1 },
+            "fetched_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "assignment" } } },
+          "then": {
+            "required": ["assignment"],
+            "properties": {
+              "assignment": { "$ref": "#/$defs/assignmentMeta" }
+            }
+          },
+          "else": {
+            "properties": {
+              "assignment": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "schema": { "const": "coursekit/course-inbox-manifest" },
+    "schema_version": { "const": "1.0" },
+    "manifest_id": { "type": "string", "minLength": 8 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "course_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course_slug", "external", "course_name", "semester"],
+      "properties": {
+        "course_slug": { "type": ["string", "null"] },
+        "external": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "course_id", "class_id"],
+          "properties": {
+            "provider": { "type": "string", "minLength": 1 },
+            "course_id": { "type": "string", "minLength": 1 },
+            "class_id": { "type": ["string", "null"] }
+          }
+        },
+        "course_name": { "type": "string", "minLength": 1 },
+        "semester": { "type": ["string", "null"] }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inboxItem" }
+    },
+    "tombstones": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["redaction_profile"],
+      "properties": {
+        "redaction_profile": { "const": "v1" }
+      }
+    }
+  }
+}

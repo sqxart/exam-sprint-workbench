@@ -1,0 +1,12 @@
+{
+  "schema": "coursekit/cli-envelope",
+  "schema_version": "1.0",
+  "status": "error",
+  "exit_code": 7,
+  "data": null,
+  "error": {
+    "type": "PACKET_NOT_READY",
+    "message": "AssignmentPacket 未完成解答或未经人工确认（stage=questions_only, human_confirmed=false）。",
+    "remediation": "请先在 CourseHub 或本地审校流程中填入答案并置 review.human_confirmed=true 后再渲染。"
+  }
+}

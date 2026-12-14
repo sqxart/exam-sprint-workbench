@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exam-sprint-workbench"
+version = "3.3.0"
+description = "CourseHub 本地优先大学生期末速通与深入伴学工作台"
+requires-python = ">=3.11"
+license = "AGPL-3.0-only"
+
+[project.optional-dependencies]
+desktop = ["pywebview>=6.0", "pyinstaller>=6.10,<7"]
+
+[project.scripts]
+coursehub = "backend.app.cli:main"
+coursehub-mcp = "backend.app.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "doc_composer*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "soffice: 需要本机 LibreOffice soffice 的真机 Office 转 PDF 测试",
+]

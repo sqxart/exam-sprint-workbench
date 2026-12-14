@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coursekit.local/schemas/assignment-packet.schema.json",
+  "title": "AssignmentPacket v1.0",
+  "description": "作业采集、解答与手写渲染跨项目交接数据包（目录形式分发：packet.json + assets/）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "packet_id",
+    "stage",
+    "course_name",
+    "course_slug",
+    "assignment_id",
+    "title",
+    "deadline_at",
+    "questions",
+    "solution_markdown",
+    "render_hint",
+    "review",
+    "provenance"
+  ],
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*://)(?!.*[\\\\:])(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "figureItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relPath" },
+        "caption": { "type": ["string", "null"] },
+        "placement": {
+          "type": ["string", "null"],
+          "enum": ["stem", "solution", "explanation", null]
+        }
+      }
+    },
+    "questionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qid", "type", "stem_markdown", "assets", "answer_markdown"],
+      "properties": {
+        "qid": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["short_answer", "calc", "choice", "proof", "other"]
+        },
+        "stem_markdown": { "type": "string", "minLength": 1 },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/relPath" }
+        },
+        "answer_markdown": { "type": ["string", "null"] },
+        "final_answer": { "type": ["string", "null"] },
+        "standard_solution": { "type": ["string", "null"] },
+        "detailed_explanation": { "type": ["string", "null"] },
+        "figures": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/figureItem" }
+        },
+        "chapter": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "const": "coursekit/assignment-packet" },
+    "schema_version": { "const": "1.0" },
+    "packet_id": { "type": "string", "minLength": 8 },
+    "stage": { "type": "string", "enum": ["questions_only", "solved"] },
+    "course_name": { "type": "string", "minLength": 1 },
+    "course_slug": { "type": ["string", "null"] },
+    "assignment_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "deadline_at": { "type": ["string", "null"], "format": "date-time" },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/questionItem" }
+    },
+    "solution_markdown": { "type": ["string", "null"] },
+    "range_filter": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["all", "single", "items", "chapter"] },
+        "spec": { "type": ["string", "null"] },
+        "selected_qids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "render_hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "template_asset", "paper"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["freeform", "template_overlay"] },
+        "template_asset": {
+          "anyOf": [
+            { "$ref": "#/$defs/relPath" },
+            { "type": "null" }
+          ]
+        },
+        "paper": { "type": "string", "enum": ["A4", "B5", "Letter"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "template_overlay" } } },
+          "then": {
+            "properties": {
+              "template_asset": { "$ref": "#/$defs/relPath" }
+            }
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["human_confirmed", "confirmed_at"],
+      "properties": {
+        "human_confirmed": { "type": "boolean" },
+        "confirmed_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "human_confirmed": { "const": true } } },
+          "then": {
+            "properties": {
+              "confirmed_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "source_item_ids"],
+      "properties": {
+        "producer": { "type": "string", "enum": ["campus-sync", "coursehub"] },
+        "source_item_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "stage": { "const": "solved" } } },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "solution_markdown": { "type": "string", "minLength": 1 }
+            }
+          },
+          {
+            "properties": {
+              "questions": {
+                "contains": {
+                  "type": "object",
+                  "required": ["answer_markdown"],
+                  "properties": {
+                    "answer_markdown": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "questions": {
+                "contains": {
+                  "type": "object",
+                  "required": ["standard_solution"],
+                  "properties": {
+                    "standard_solution": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

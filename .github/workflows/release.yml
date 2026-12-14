@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Python dependencies
+        run: |
+          python -X utf8 -m pip install --upgrade pip
+          python -X utf8 -m pip install -r backend/requirements.txt
+          python -X utf8 -m pip uninstall -y opencv-python || true
+          python -X utf8 -m pip install --force-reinstall --no-deps 'opencv-python-headless>=4.9.0'
+      - name: Run full backend tests
+        env:
+          WORKBENCH_DATA_DIR: ${{ runner.temp }}/coursehub-release-verify/data
+          COURSEHUB_REPLAY_ROOT: ${{ runner.temp }}/coursehub-release-verify/replay
+          COURSEHUB_QUIZ_ROOT: ${{ runner.temp }}/coursehub-release-verify/quiz
+        run: python -X utf8 -m pytest backend/tests -v
+      - name: Build frontend and check offline bundle
+        working-directory: frontend
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm run build
+          npm run check:bundle
+
+  build-windows-portable:
+    needs: verify
+    runs-on: windows-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend and verify offline bundle
+        working-directory: frontend
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          npm.cmd ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx.cmd tsc --noEmit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm.cmd run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm.cmd run check:bundle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare isolated Python venv for packaging
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          python -X utf8 -m venv .venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -X utf8 -m pip install --upgrade pip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -X utf8 -m pip install -r backend/requirements.txt '.[desktop]'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -X utf8 -m pip uninstall -y opencv-python
+          if ($LASTEXITCODE -ne 0) { Write-Warning "opencv-python uninstall returned $LASTEXITCODE; continuing to enforce headless wheel." }
+          .\.venv\Scripts\python.exe -X utf8 -m pip install --force-reinstall --no-deps 'opencv-python-headless>=4.9.0'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run core tests and package Windows portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build_windows_exe.ps1 -SkipFrontendBuild -RequireClean
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coursehub-windows-x64
+          path: |
+            dist/CourseHub-windows-x64.zip
+            dist/CourseHub-windows-x64.zip.sha256
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [verify, build-windows-portable]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coursehub-windows-x64
+      - name: Verify SHA-256 checksum
+        run: sha256sum -c CourseHub-windows-x64.zip.sha256
+      - name: Create or update Draft Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft > draft.json; then
+            jq -e '.isDraft == true' draft.json
+            gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+              CourseHub-windows-x64.zip CourseHub-windows-x64.zip.sha256
+          else
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --draft --title "CourseHub $RELEASE_TAG" --generate-notes \
+              CourseHub-windows-x64.zip CourseHub-windows-x64.zip.sha256
+          fi

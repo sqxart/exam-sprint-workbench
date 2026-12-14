@@ -1,0 +1,36 @@
+{
+  "schema": "coursekit/assignment-packet",
+  "schema_version": "1.0",
+  "packet_id": "pkt-33333333-2222-4333-8444-555555555555",
+  "stage": "solved",
+  "course_name": "大学物理AII",
+  "course_slug": "college-physics-a2",
+  "assignment_id": "chaoxing:work:900002001",
+  "title": "近代物理学作业",
+  "deadline_at": null,
+  "questions": [
+    {
+      "qid": "1",
+      "type": "calc",
+      "stem_markdown": "已知某金属的红限波长为 300 nm，求其逸出功。",
+      "assets": [],
+      "answer_markdown": null,
+      "final_answer": "约 4.13 eV",
+      "standard_solution": "红限处光子的能量等于逸出功，故 $W = hc/\\lambda_0 \\approx 4.13\\,\\mathrm{eV}$。",
+      "detailed_explanation": "红限对应光电子最大初动能为零。使用 SI 单位计算时，先将波长换算成米，再把能量从焦耳换算成电子伏特。",
+      "figures": [
+        {
+          "path": "assets/q1_photoelectric.png",
+          "caption": "光电效应红限示意图",
+          "placement": "explanation"
+        }
+      ],
+      "chapter": "光电效应"
+    }
+  ],
+  "solution_markdown": null,
+  "range_filter": { "mode": "chapter", "spec": "光电效应", "selected_qids": ["1"] },
+  "render_hint": { "mode": "freeform", "template_asset": null, "paper": "A4" },
+  "review": { "human_confirmed": false, "confirmed_at": null },
+  "provenance": { "producer": "coursehub", "source_item_ids": ["chaoxing:assignment:900002001"] }
+}

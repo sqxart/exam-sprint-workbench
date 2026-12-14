@@ -1,0 +1,32 @@
+{
+  "schema": "coursekit/course-inbox-manifest",
+  "schema_version": "1.0",
+  "manifest_id": "m-bad-privacy-0002",
+  "generated_at": "2026-12-03T17:20:37+08:00",
+  "producer": { "name": "campus-sync", "version": "1.0.0" },
+  "course_ref": {
+    "course_slug": "probability-a",
+    "external": { "provider": "chaoxing", "course_id": "100001001", "class_id": "200002001" },
+    "course_name": "概率论与数理统计A",
+    "semester": "2026-2027-1"
+  },
+  "items": [
+    {
+      "item_id": "chaoxing:notice:notice-demo-01",
+      "kind": "notice",
+      "title": "包含未剥离同学名字段",
+      "folder_path": "/notices",
+      "published_at": "2026-12-01T14:31:42+08:00",
+      "published_at_raw": "2026-12-01 14:31:42",
+      "file": null,
+      "body_markdown": "通知正文",
+      "toNames": ["示例同学甲", "示例同学乙"],
+      "attachments": [],
+      "tags": ["exam"],
+      "assignment": null,
+      "provenance": { "external_id": "notice-demo-01", "fetched_at": "2026-12-03T17:20:36+08:00" }
+    }
+  ],
+  "tombstones": [],
+  "privacy": { "redaction_profile": "v1" }
+}

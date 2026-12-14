@@ -1,0 +1,286 @@
+/* CourseHub ↔ InkDraft 直连桥徽标与 MCP AI 草稿审核弹窗样式（纯本地设计令牌，零外部资源）。 */
+
+.inkdraft-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.inkdraft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.inkdraft-badge.mode-http {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--border);
+}
+
+.inkdraft-badge.mode-cli {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.inkdraft-badge.mode-none {
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.inkdraft-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.inkdraft-handoff-card {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.inkdraft-handoff-card.is-offline {
+  border-color: var(--signal-border);
+  background: var(--signal-soft);
+}
+
+.inkdraft-handoff-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inkdraft-handoff-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* 顶栏 AI 草稿审核角标按钮 */
+.drafts-trigger {
+  position: relative;
+}
+
+.drafts-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* AI 草稿审核弹窗 */
+.drafts-modal {
+  width: min(820px, 95vw);
+}
+
+.drafts-shell {
+  display: grid;
+  gap: 12px;
+}
+
+.drafts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drafts-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drafts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.draft-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.draft-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.draft-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.draft-card-title strong {
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+
+.draft-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.draft-pill.kind-quiz_cards {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.draft-pill.kind-study_note {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.draft-pill.status-pending_review {
+  background: var(--signal-soft);
+  color: var(--signal);
+  border-color: var(--signal-border);
+}
+
+.draft-pill.status-approved {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.draft-pill.status-rejected {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.draft-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.draft-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.draft-preview {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.draft-quiz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.draft-quiz-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+
+.draft-quiz-item p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.draft-quiz-options {
+  margin: 2px 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.draft-note-preview {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.draft-note-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+}

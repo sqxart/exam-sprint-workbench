@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coursekit.local/schemas/prompt-envelope.schema.json",
+  "title": "PromptEnvelope v1.0",
+  "description": "CourseHub 与 InkDraft 共用的双轨 AI 上下文信封（永不包含 API Key）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "envelope_id",
+    "created_at",
+    "producer",
+    "task",
+    "context",
+    "assets",
+    "constraints",
+    "budget",
+    "delivery",
+    "privacy"
+  ],
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*://)(?!.*[\\\\:])(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contextItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref_id", "title", "trust", "locator", "content_markdown", "truncated"],
+      "properties": {
+        "ref_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "past_exam",
+            "teacher_must",
+            "homework",
+            "ppt_example",
+            "chaoxing",
+            "custom",
+            "textbook",
+            "replay",
+            "note"
+          ]
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["page", "timestamp_ms", "anchor"],
+          "properties": {
+            "page": { "type": ["integer", "null"], "minimum": 1 },
+            "timestamp_ms": { "type": ["integer", "null"], "minimum": 0 },
+            "anchor": { "type": ["string", "null"] }
+          }
+        },
+        "content_markdown": { "type": "string" },
+        "truncated": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "const": "coursekit/prompt-envelope" },
+    "schema_version": { "const": "1.0" },
+    "envelope_id": { "type": "string", "minLength": 8 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "enum": ["coursehub", "inkdraft"] },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "instruction_markdown", "output_contract"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "explain",
+            "summarize",
+            "check_solution",
+            "formula_normalize",
+            "condense_overflow",
+            "custom"
+          ]
+        },
+        "instruction_markdown": { "type": "string", "minLength": 1 },
+        "output_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["format", "json_schema_ref", "max_chars"],
+          "properties": {
+            "format": { "type": "string", "enum": ["markdown", "json"] },
+            "json_schema_ref": { "type": ["string", "null"] },
+            "max_chars": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/contextItem" }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rel_path", "media_type", "sha256"],
+        "properties": {
+          "rel_path": { "$ref": "#/$defs/relPath" },
+          "media_type": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "cite_sources", "forbid_fabricated_questions"],
+      "properties": {
+        "language": { "type": "string", "minLength": 2 },
+        "cite_sources": { "type": "boolean" },
+        "forbid_fabricated_questions": { "const": true }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["est_tokens", "truncation_policy"],
+      "properties": {
+        "est_tokens": { "type": "integer", "minimum": 0 },
+        "truncation_policy": {
+          "type": "string",
+          "enum": ["drop_low_trust_first", "head_tail_trim", "none"]
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "provider", "model"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["clipboard", "byok"] },
+        "provider": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "clipboard" } } },
+          "then": {
+            "properties": {
+              "provider": { "type": "null" },
+              "model": { "type": "null" }
+            }
+          },
+          "else": {
+            "properties": {
+              "provider": { "type": "string", "minLength": 1 },
+              "model": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["redaction_profile", "contains_personal_data"],
+      "properties": {
+        "redaction_profile": { "const": "v1" },
+        "contains_personal_data": { "const": false }
+      }
+    }
+  }
+}

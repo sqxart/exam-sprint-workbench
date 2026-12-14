@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "files": {
+    "fixtures/invalid/assignment_bad_confirmed.json": "30410d5553af48b78fdcbc3852334f5413646429b254691c8cfecb34a2d62876",
+    "fixtures/invalid/assignment_bad_figure_path.json": "c95acc02504ee896c42526b91bc173a39034ccfd7003a5bf11f5d8196e031f55",
+    "fixtures/invalid/assignment_solved_empty.json": "db7130264423709184a78c281bcd5b1c801fccf55a64f6afb0c449abc4d54957",
+    "fixtures/invalid/cli_mismatch_exitcode.json": "487a50aa93469e256138e2d1cf620864492220661ac4009ae9bc01fcc94d8ec2",
+    "fixtures/invalid/manifest_bad_url_relpath.json": "18abe4870f8ea3e19ef1dbd12301f10944be310d41fe962360c95436354e7dfb",
+    "fixtures/invalid/manifest_path_traversal.json": "ac98595bc424a6c437d204020eb0a21706bbc389f1f1780daf1e284681dbd888",
+    "fixtures/invalid/manifest_privacy_leak.json": "17d039921af21e0d17cb060f51ab0413c1bc4b471f7394f8261c43aa70ff672b",
+    "fixtures/invalid/prompt_contains_api_key.json": "4337d0a20c6851882b90e32351e3ad0f3cdc96fbe88344ffd4c05667a5050b3c",
+    "fixtures/invalid/prompt_forbid_false.json": "cd3211c031fb954865437f2d753f0f766b758b57786d900044f286ccd949804c",
+    "fixtures/prompt-envelope/prompt_explain.expected.md": "bcd153e2faf3f619a9efe98ddfa76a4cc29bdb51f1dbb0e5d69fc4dac77430f8",
+    "fixtures/valid/assignment_questions_only.json": "cfc898ade3400281f4d449e7fcd9aaa837699d2c9819503f00fe9dbb6fc80c90",
+    "fixtures/valid/assignment_solved.json": "2af39aa10775d7d5bb0751e486ea260088934fe7242f00c9522ab424d983a89a",
+    "fixtures/valid/assignment_solved_structured.json": "c594593f2dab396d1707c81bb2b95307519e7249393e1d496ee107b7e519398a",
+    "fixtures/valid/cli_error_packet_not_ready.json": "3ec56cec27c5b1ad6bfb241923e1858d54ee0187e7eec05a68f669c1d5c0cc80",
+    "fixtures/valid/cli_ok.json": "cb481c3b41420006e1f4fcae0d49af61532621f88ad4ae02e102537374efcbf3",
+    "fixtures/valid/cli_partial.json": "dc75df13b218e4db9331ad306ed50c69efef4e651b9ddec8fd790a650cb2dbf1",
+    "fixtures/valid/manifest_chaoxing.json": "94e3a666d5d9f30689b007eba614597cf3004d3d99ad8e6d1763004c0c67202a",
+    "fixtures/valid/prompt_explain.json": "cb89d130a3632ca763a314b953af4325215394234e7ad58ca457cf8822abc8bb",
+    "schemas/assignment-packet.schema.json": "a264bd666702cce0fc9b7812606e1a6116d47c43145aace9fd9622f5d5472b3e",
+    "schemas/cli-envelope.schema.json": "4ca3447047b3b3615a693fb22bef2b394788f21d0667bee5d21d445aff782a71",
+    "schemas/course-inbox-manifest.schema.json": "172a412a5bc4940189367d1a4d8c38a7a292ec23c851796be7346c123de5b7a1",
+    "schemas/prompt-envelope.schema.json": "7f6e08db881db768d9d5c8a6f841c604e408cb6f7d740df1ac8e3f141a0b9960"
+  }
+}

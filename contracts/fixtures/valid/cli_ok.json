@@ -1,0 +1,11 @@
+{
+  "schema": "coursekit/cli-envelope",
+  "schema_version": "1.0",
+  "status": "ok",
+  "exit_code": 0,
+  "data": {
+    "imported_count": 3,
+    "skipped_count": 58
+  },
+  "error": null
+}

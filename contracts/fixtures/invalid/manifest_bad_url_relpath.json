@@ -1,0 +1,37 @@
+{
+  "schema": "coursekit/course-inbox-manifest",
+  "schema_version": "1.0",
+  "manifest_id": "m-bad-relpath-0001",
+  "generated_at": "2026-12-03T17:20:37+08:00",
+  "producer": { "name": "campus-sync", "version": "1.0.0" },
+  "course_ref": {
+    "course_slug": "probability-a",
+    "external": { "provider": "chaoxing", "course_id": "100001001", "class_id": "200002001" },
+    "course_name": "概率论与数理统计A",
+    "semester": "2026-2027-1"
+  },
+  "items": [
+    {
+      "item_id": "chaoxing:material:900001001",
+      "kind": "material",
+      "title": "坏路径样例.pdf",
+      "folder_path": "/",
+      "published_at": null,
+      "published_at_raw": null,
+      "file": {
+        "rel_path": "https://example.invalid/demo.pdf",
+        "original_name": "坏路径样例.pdf",
+        "size_bytes": 100,
+        "sha256": "daa02e53c0a65d4ca8434823c62298f80e6d27aa31b8c343770c37e520fcea04",
+        "media_type": "application/pdf"
+      },
+      "body_markdown": null,
+      "attachments": [],
+      "tags": ["material"],
+      "assignment": null,
+      "provenance": { "external_id": "900001001", "fetched_at": "2026-12-03T17:20:35+08:00" }
+    }
+  ],
+  "tombstones": [],
+  "privacy": { "redaction_profile": "v1" }
+}

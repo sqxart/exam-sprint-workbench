@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node & Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Windows packaging
+/dist/
+/build/
+packaging/*.log
+
+# Local runtime & workbench generated data
+/workspace_data/
+
+# Logs, evidence & worktrees
+*.log
+evidence/
+.worktrees/
+.DS_Store
+Thumbs.db

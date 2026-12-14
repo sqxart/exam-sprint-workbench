@@ -1,0 +1,92 @@
+"""课程工作台数据模型的兼容导入入口。"""
+
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StringConstraints
+from .course_schemas import (
+    MasteryStatus, CourseType, EvidenceItem, CourseSourceItem, ChapterUpdateRequest, _ChapterPatch, ChapterNode,
+    CourseUpdateRequest, CourseCreateRequest, CourseSummary, ContextPackRequest, ContextPackResponse,
+    OfflineBuildPromptResponse, _ByomEndpoint, ByomSettingsPublic, ByomSettingsUpdateRequest,
+    CourseProfile, HighFreqPattern, ModeMetrics, SprintTaskItem, ScanDirectoryRequest,
+    ScanDirectoryResult, OfflineProfilePatchRequest, ContextPackHistoryItem, ReadonlySourceInfo,
+    ReadonlySources, HealthResponse, CaptureGuideStep, CaptureGuide, SeedCoursesResult,
+    SprintTaskUpdateRequest, SprintVideoItem, SprintPartCard, SprintSummary, SprintPartProgressRequest,
+    SprintSpeedUpdateRequest, StudyModeView,
+)
+from .bili_schemas import (
+    BiliVideoRole, BiliSegmentSource, BiliUpPreferenceKind, BiliPartVerdict, TimestampNote,
+    BiliUpPreferenceCreateRequest, BiliUpPreferenceItem, BiliWarningItem, BiliCoverageReport,
+    BiliKeyframePreview, BiliSubtopicGap, BiliSegmentCreateRequest, BiliSegmentUpdateRequest,
+    BiliSegmentItem, BiliPartMapping, BiliVideoMapping, BiliSearchCandidate, BiliSearchResponse,
+    BiliPartProgressRequest, BiliVideoUpdateRequest, BiliDeepVerifyRequest, BiliDeepVerifyResult,
+    BiliAutoComposeRequest, BiliAutoComposePlan, BiliAiRefinePromptRequest, BiliAiRefinePromptResponse,
+    BiliAiRefineApplyRequest, BiliQueriesResponse, BiliSearchRequest, BiliMapRequest, BiliImportRequest,
+    BiliImportResult, BiliTopicGroupRule, BiliExclusionBoundaryRule, BiliChapterBoostRule,
+    BiliMatchRules, BiliMatchRulesUpdateRequest, BiliMatchRulesSaveResponse,
+    BiliMatchRulesSuggestRequest, BiliMatchRulesSuggestResponse,
+)
+from .quiz_homework_schemas import (
+    SyllabusStatus, StudyMode, NonemptyText, CourseSlug, QuizMode, QuestionType, QuizAnswer,
+    ReviewRating, CheatsheetFormat, ChaoxingBankInfo, ChaoxingImportRequest, ChaoxingImportResult,
+    QuizOption, QuizQuestionCreateRequest, FsrsState, QuizQuestionItem, HomeworkSourceMode,
+    QuizSourceFilter, HomeworkDraftQuestion, HomeworkPreviewResponse, HomeworkCommitRequest,
+    HomeworkTextParseRequest, HomeworkQuickCaptureRequest, HomeworkQuestionUpdateRequest,
+    HomeworkOcrImageResponse, HomeworkSetSummary, HomeworkSetDetail, ChapterHomeworkWeight,
+    QuizSubmitRequest, QuizSubmitResult, QuizSummary, CheatsheetExportRequest, CheatsheetExportResponse,
+    QuizDraftGradeResult,
+)
+from .textbook_exam_schemas import (
+    TextbookClue, OfficialTocEntry, TextbookLockRequest, MatchedTextbookChapter, IsbnImageResult,
+    PdfVerificationReport, ConverterBackendInfo, TextbookChapterSummary, TextbookChapterDetail,
+    TextbookDetail, AcquisitionLink, TextbookAcquisitionGuide, TextbookFileRequest,
+    TextbookIngestRequest, TextbookIngestResult, TextbookSearchHit, PastExamQuestionType, _Coordinate,
+    _Corner, PastExamPageProcessRequest, PastExamPageItem, PastExamExtractRequest,
+    PastExamQuestionUpdate, PastExamQuestionItem, PastExamPaperSummary, PastExamPaperDetail,
+    PastExamSendRequest, PastExamSendResult, Track1PdfResponse, Track2PdfResponse,
+    PastExamDetectRequest, PastExamDetectPageInfo, PastExamDetectedBlock, PastExamDetectResponse,
+    PastExamSplitBlockInput, PastExamSplitToQuizRequest, PastExamSplitQuestionResult,
+    PastExamSplitToQuizResult,
+)
+
+
+__all__ = [
+    "Annotated", "Literal", "BaseModel", "ConfigDict", "Field", "SecretStr", "StringConstraints",
+    "SyllabusStatus", "MasteryStatus", "CourseType", "StudyMode", "BiliVideoRole", "BiliSegmentSource",
+    "BiliUpPreferenceKind", "BiliPartVerdict", "NonemptyText", "CourseSlug", "EvidenceItem",
+    "CourseSourceItem", "ChapterUpdateRequest", "_ChapterPatch", "ChapterNode", "CourseUpdateRequest",
+    "CourseCreateRequest", "CourseSummary", "TimestampNote", "BiliUpPreferenceCreateRequest",
+    "BiliUpPreferenceItem", "BiliWarningItem", "BiliCoverageReport", "BiliKeyframePreview",
+    "BiliSubtopicGap", "BiliSegmentCreateRequest", "BiliSegmentUpdateRequest", "BiliSegmentItem",
+    "BiliPartMapping", "BiliVideoMapping", "BiliSearchCandidate", "BiliSearchResponse",
+    "BiliPartProgressRequest", "BiliVideoUpdateRequest", "BiliDeepVerifyRequest",
+    "BiliDeepVerifyResult", "BiliAutoComposeRequest", "BiliAutoComposePlan",
+    "BiliAiRefinePromptRequest", "BiliAiRefinePromptResponse", "BiliAiRefineApplyRequest",
+    "ContextPackRequest", "ContextPackResponse", "OfflineBuildPromptResponse", "_ByomEndpoint",
+    "ByomSettingsPublic", "ByomSettingsUpdateRequest", "CourseProfile", "HighFreqPattern",
+    "ModeMetrics", "SprintTaskItem", "ScanDirectoryRequest", "ScanDirectoryResult",
+    "OfflineProfilePatchRequest", "ContextPackHistoryItem", "ReadonlySourceInfo", "ReadonlySources",
+    "HealthResponse", "CaptureGuideStep", "CaptureGuide", "SeedCoursesResult",
+    "SprintTaskUpdateRequest", "BiliQueriesResponse", "BiliSearchRequest", "BiliMapRequest",
+    "BiliImportRequest", "BiliImportResult", "BiliTopicGroupRule", "BiliExclusionBoundaryRule",
+    "BiliChapterBoostRule", "BiliMatchRules", "BiliMatchRulesUpdateRequest",
+    "BiliMatchRulesSaveResponse", "BiliMatchRulesSuggestRequest", "BiliMatchRulesSuggestResponse",
+    "QuizMode", "QuestionType", "QuizAnswer", "ReviewRating",
+    "CheatsheetFormat", "ChaoxingBankInfo", "ChaoxingImportRequest", "ChaoxingImportResult",
+    "QuizOption", "QuizQuestionCreateRequest", "FsrsState", "QuizQuestionItem", "SprintVideoItem",
+    "SprintPartCard", "SprintSummary", "SprintPartProgressRequest", "SprintSpeedUpdateRequest",
+    "StudyModeView", "HomeworkSourceMode", "QuizSourceFilter", "HomeworkDraftQuestion",
+    "HomeworkPreviewResponse", "HomeworkCommitRequest", "HomeworkTextParseRequest",
+    "HomeworkQuickCaptureRequest", "HomeworkQuestionUpdateRequest", "HomeworkOcrImageResponse",
+    "HomeworkSetSummary", "HomeworkSetDetail", "ChapterHomeworkWeight", "QuizSubmitRequest",
+    "QuizSubmitResult", "QuizSummary", "CheatsheetExportRequest", "CheatsheetExportResponse",
+    "QuizDraftGradeResult", "TextbookClue", "OfficialTocEntry", "TextbookLockRequest",
+    "MatchedTextbookChapter", "IsbnImageResult", "PdfVerificationReport", "ConverterBackendInfo",
+    "TextbookChapterSummary", "TextbookChapterDetail", "TextbookDetail", "AcquisitionLink",
+    "TextbookAcquisitionGuide", "TextbookFileRequest", "TextbookIngestRequest", "TextbookIngestResult",
+    "TextbookSearchHit", "PastExamQuestionType", "_Coordinate", "_Corner", "PastExamPageProcessRequest",
+    "PastExamPageItem", "PastExamExtractRequest", "PastExamQuestionUpdate", "PastExamQuestionItem",
+    "PastExamPaperSummary", "PastExamPaperDetail", "PastExamSendRequest", "PastExamSendResult",
+    "Track1PdfResponse", "Track2PdfResponse", "PastExamDetectRequest", "PastExamDetectPageInfo",
+    "PastExamDetectedBlock", "PastExamDetectResponse", "PastExamSplitBlockInput",
+    "PastExamSplitToQuizRequest", "PastExamSplitQuestionResult", "PastExamSplitToQuizResult",
+]

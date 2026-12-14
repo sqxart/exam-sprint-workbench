@@ -1,0 +1,24 @@
+{
+  "schema": "coursekit/assignment-packet",
+  "schema_version": "1.0",
+  "packet_id": "pkt-bad-confirm-0002",
+  "stage": "solved",
+  "course_name": "大学物理AII",
+  "course_slug": "college-physics-a2",
+  "assignment_id": "chaoxing:work:900002001",
+  "title": "人工确认但无时间戳",
+  "deadline_at": null,
+  "questions": [
+    {
+      "qid": "1",
+      "type": "calc",
+      "stem_markdown": "求逸出功",
+      "assets": [],
+      "answer_markdown": "4.14 eV"
+    }
+  ],
+  "solution_markdown": "4.14 eV",
+  "render_hint": { "mode": "freeform", "template_asset": null, "paper": "A4" },
+  "review": { "human_confirmed": true, "confirmed_at": null },
+  "provenance": { "producer": "coursehub", "source_item_ids": ["chaoxing:assignment:900002001"] }
+}

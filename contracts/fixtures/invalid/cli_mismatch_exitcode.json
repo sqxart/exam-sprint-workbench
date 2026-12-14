@@ -1,0 +1,8 @@
+{
+  "schema": "coursekit/cli-envelope",
+  "schema_version": "1.0",
+  "status": "ok",
+  "exit_code": 7,
+  "data": { "foo": 1 },
+  "error": null
+}

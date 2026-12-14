@@ -1,0 +1,24 @@
+{
+  "schema": "coursekit/assignment-packet",
+  "schema_version": "1.0",
+  "packet_id": "pkt-bad-solved-0001",
+  "stage": "solved",
+  "course_name": "大学物理AII",
+  "course_slug": "college-physics-a2",
+  "assignment_id": "chaoxing:work:900002001",
+  "title": "空答案却标记solved",
+  "deadline_at": null,
+  "questions": [
+    {
+      "qid": "1",
+      "type": "calc",
+      "stem_markdown": "求逸出功",
+      "assets": [],
+      "answer_markdown": null
+    }
+  ],
+  "solution_markdown": null,
+  "render_hint": { "mode": "freeform", "template_asset": null, "paper": "A4" },
+  "review": { "human_confirmed": true, "confirmed_at": "2026-12-03T17:35:00+08:00" },
+  "provenance": { "producer": "coursehub", "source_item_ids": ["chaoxing:assignment:900002001"] }
+}

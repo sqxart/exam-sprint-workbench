@@ -1,0 +1,34 @@
+{
+  "schema": "coursekit/assignment-packet",
+  "schema_version": "1.0",
+  "packet_id": "pkt-11111111-2222-4333-8444-555555555555",
+  "stage": "questions_only",
+  "course_name": "大学物理AII",
+  "course_slug": "college-physics-a2",
+  "assignment_id": "chaoxing:work:900002001",
+  "title": "近代物理学作业",
+  "deadline_at": "2026-12-20T23:59:00+08:00",
+  "questions": [
+    {
+      "qid": "1",
+      "type": "calc",
+      "stem_markdown": "已知某金属的红限波长为 $\\lambda_0 = 300\\text{nm}$，求其逸出功。",
+      "assets": ["assets/q1_fig.png"],
+      "answer_markdown": null
+    }
+  ],
+  "solution_markdown": null,
+  "render_hint": {
+    "mode": "freeform",
+    "template_asset": null,
+    "paper": "A4"
+  },
+  "review": {
+    "human_confirmed": false,
+    "confirmed_at": null
+  },
+  "provenance": {
+    "producer": "campus-sync",
+    "source_item_ids": ["chaoxing:assignment:900002001"]
+  }
+}

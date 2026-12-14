@@ -1,0 +1,108 @@
+{
+  "schema": "coursekit/course-inbox-manifest",
+  "schema_version": "1.0",
+  "manifest_id": "m-11111111-2222-4333-8444-555555555555",
+  "generated_at": "2026-12-03T17:20:37+08:00",
+  "producer": {
+    "name": "campus-sync",
+    "version": "1.0.0"
+  },
+  "course_ref": {
+    "course_slug": "probability-a",
+    "external": {
+      "provider": "chaoxing",
+      "course_id": "100001001",
+      "class_id": "200002001"
+    },
+    "course_name": "概率论与数理统计A",
+    "semester": "2026-2027-1"
+  },
+  "items": [
+    {
+      "item_id": "chaoxing:material:900001001",
+      "kind": "material",
+      "title": "作业测验题答案.pdf",
+      "folder_path": "/概率统计习题及其答案",
+      "published_at": null,
+      "published_at_raw": "10-20 06:40",
+      "year_inferred": false,
+      "file": {
+        "rel_path": "blobs/ee/ee72b291cead436ef94649b45fc6c86143ac9077de4cfca0b9ef5c3e8fef1148.pdf",
+        "original_name": "作业测验题答案.pdf",
+        "size_bytes": 167157,
+        "sha256": "ee72b291cead436ef94649b45fc6c86143ac9077de4cfca0b9ef5c3e8fef1148",
+        "media_type": "application/pdf"
+      },
+      "body_markdown": null,
+      "attachments": [],
+      "tags": ["material", "answers"],
+      "assignment": null,
+      "provenance": {
+        "external_id": "900001001",
+        "fetched_at": "2026-12-03T17:20:35+08:00"
+      }
+    },
+    {
+      "item_id": "chaoxing:notice:notice-demo-01",
+      "kind": "notice",
+      "title": "关于期末答疑与考试范围说明",
+      "folder_path": "/notices",
+      "published_at": "2026-12-01T14:31:42+08:00",
+      "published_at_raw": "2026-12-01 14:31:42",
+      "year_inferred": false,
+      "file": null,
+      "body_markdown": "第 1-5 章为必考重点，不考随机过程。",
+      "attachments": [
+        {
+          "rel_path": "blobs/fe/fe04c9b55c41f4d4a2b0c2028155e3b98cc23fc83648c600721e9dc48b85c073.png",
+          "original_name": "考场安排.png",
+          "size_bytes": 48210,
+          "sha256": "fe04c9b55c41f4d4a2b0c2028155e3b98cc23fc83648c600721e9dc48b85c073",
+          "media_type": "image/png"
+        }
+      ],
+      "tags": ["exam", "scope"],
+      "assignment": null,
+      "provenance": {
+        "external_id": "notice-demo-01",
+        "fetched_at": "2026-12-03T17:20:36+08:00"
+      }
+    },
+    {
+      "item_id": "chaoxing:assignment:900002001",
+      "kind": "assignment",
+      "title": "习题十二",
+      "folder_path": "/works",
+      "published_at": null,
+      "published_at_raw": null,
+      "year_inferred": false,
+      "file": null,
+      "body_markdown": "1. 计算随机变量 $X$ 的方差。",
+      "attachments": [
+        {
+          "status": "unresolved",
+          "original_name": null,
+          "reason": "view 路由未返回附件直链"
+        }
+      ],
+      "tags": ["homework"],
+      "assignment": {
+        "status": "graded",
+        "deadline_at": null,
+        "deadline_countdown_raw": null,
+        "deadline_precision": null,
+        "score": 95,
+        "timed": false,
+        "redo_remaining": 0
+      },
+      "provenance": {
+        "external_id": "900002001",
+        "fetched_at": "2026-12-03T17:20:37+08:00"
+      }
+    }
+  ],
+  "tombstones": [],
+  "privacy": {
+    "redaction_profile": "v1"
+  }
+}

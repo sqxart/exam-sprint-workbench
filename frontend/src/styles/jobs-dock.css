@@ -1,0 +1,124 @@
+/* 右下角轻量后台任务进度浮层：沿用 Linear Atelier 设计令牌，切页不阻塞且移动端零横向溢出。 */
+.jobs-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 45;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.jobs-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--rail);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jobs-dock-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jobs-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jobs-dock-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.jobs-dock-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jobs-dock-item:last-child {
+  border-bottom: none;
+}
+
+.jobs-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.jobs-dock-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jobs-dock-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.jobs-dock-status.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.jobs-dock-status.is-done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.jobs-dock-status.is-warn {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+
+.jobs-dock-msg {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.jobs-dock-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.jobs-dock-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 180ms ease;
+}
+
+@media (max-width: 640px) {
+  .jobs-dock {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}
