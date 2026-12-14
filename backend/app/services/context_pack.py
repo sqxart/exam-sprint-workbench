@@ -3,11 +3,11 @@
 import json
 from collections import Counter
 from datetime import UTC, date, datetime
-from ntpath import isreserved
 from pathlib import Path
 from uuid import uuid4
 
 from .. import config
+from ..config import is_reserved_filename as isreserved
 from ..models.schemas import (
     ContextPackHistoryItem, ContextPackRequest, ContextPackResponse, EvidenceItem, OfflineBuildPromptResponse,
     OfflineProfilePatchRequest,

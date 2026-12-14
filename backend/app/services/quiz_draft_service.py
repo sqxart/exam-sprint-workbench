@@ -8,13 +8,13 @@ import re
 import sqlite3
 import unicodedata
 from datetime import UTC, datetime
-from ntpath import isreserved
 from pathlib import Path
 from uuid import uuid4
 
 from PIL import Image, ImageOps
 
 from .. import config
+from ..config import is_reserved_filename as isreserved
 from ..models.schemas import QuizAnswer, QuizDraftGradeResult, QuizQuestionItem
 from . import byom_client, quiz_service
 from .past_exam.extract import _ocr_blocks

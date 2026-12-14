@@ -11,7 +11,6 @@ import sqlite3
 import zipfile
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
-from ntpath import isreserved
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import unquote, urlsplit
@@ -21,6 +20,7 @@ import jsonschema
 from jsonschema import Draft202012Validator, FormatChecker
 
 from .. import config
+from ..config import is_reserved_filename as isreserved
 from .context_pack import resolve_export_path
 from .ingestion import redact_credentials
 

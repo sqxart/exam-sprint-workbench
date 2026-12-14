@@ -12,7 +12,6 @@ from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from ntpath import isreserved
 from pathlib import Path
 from uuid import uuid4
 
@@ -22,6 +21,8 @@ from docx import Document
 from docx.opc.exceptions import OpcError
 from lxml.etree import XMLSyntaxError
 from PIL import Image, ImageOps
+
+from ..config import is_reserved_filename as isreserved
 
 from .. import config
 from ..models.schemas import (

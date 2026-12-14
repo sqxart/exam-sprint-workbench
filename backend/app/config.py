@@ -2,10 +2,33 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+try:
+    from ntpath import isreserved as is_reserved_filename
+except ImportError:
+    _WINDOWS_RESERVED_STEMS = frozenset({
+        "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
+        *(f"COM{i}" for i in range(1, 10)),
+        *(f"LPT{i}" for i in range(1, 10)),
+    })
+
+    def is_reserved_filename(path: str | os.PathLike[str]) -> bool:
+        """兼容 Python 3.11/3.12 的 Windows 保留设备名判定。"""
+        text = os.fsdecode(path)
+        for part in re.split(r"[\\/]", text):
+            if not part or part in (".", ".."):
+                continue
+            if part.endswith((" ", ".")):
+                return True
+            stem = part.split(".", 1)[0].rstrip(" ").upper()
+            if stem in _WINDOWS_RESERVED_STEMS:
+                return True
+        return False
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _SOURCE_ROOT = Path(__file__).resolve().parents[2]

@@ -1,13 +1,13 @@
 """往年卷建档、页图校正、题库联动与双轨印刷接口。"""
 
 import re
-from ntpath import isreserved
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, Path as ApiPath, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
 from .. import config
+from ..config import is_reserved_filename as isreserved
 from ..models.schemas import (
     CourseSlug, PastExamDetectRequest, PastExamDetectResponse, PastExamExtractRequest,
     PastExamPageItem, PastExamPageProcessRequest, PastExamPaperDetail, PastExamPaperSummary,
